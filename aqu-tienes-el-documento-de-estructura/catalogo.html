@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalogo | Randy Print</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="catalogo">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">RP</span><span>Randy Print</span></a>
+      <nav class="nav" aria-label="Navegacion principal">
+        <a href="bienvenida.html">Inicio</a>
+        <a href="catalogo.html">Catalogo</a>
+        <a href="pedido.html">Pedido</a>
+        <a href="cliente.html">Cliente</a>
+        <a href="contacto.html">Sucursales</a>
+      </nav>
+      <button class="nav-cta logout-button" type="button" data-logout>Salir</button>
+    </header>
+
+    <main>
+      <section class="page-hero compact">
+        <p class="eyebrow">Catalogo</p>
+        <h1>Materiales y servicios</h1>
+        <p>Consulta los servicios disponibles. Los precios estan sujetos a cambios luego de revisar archivos, materiales y terminaciones.</p>
+      </section>
+
+      <section class="section">
+        <div class="catalog-tools">
+          <div class="catalog-tabs" aria-label="Categorias de catalogo">
+            <button class="chip active" type="button" data-category="todos">Todos</button>
+            <button class="chip" type="button" data-category="digital">Digital</button>
+            <button class="chip" type="button" data-category="fotos">Fotos</button>
+            <button class="chip" type="button" data-category="gran-formato">Gran formato</button>
+            <button class="chip" type="button" data-category="rigidos">Rigidos</button>
+            <button class="chip" type="button" data-category="papeleria">Papeleria</button>
+            <button class="chip" type="button" data-category="terminacion">Terminacion</button>
+            <button class="chip" type="button" data-category="personalizados">Personalizados</button>
+            <button class="chip" type="button" data-category="diseno">Diseno</button>
+            <button class="chip" type="button" data-category="sellos">Sellos</button>
+          </div>
+          <input id="catalogSearch" type="search" placeholder="Buscar material o servicio" />
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Randy Print - Catalogo</span>
+      <span>Mas que impresiones</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

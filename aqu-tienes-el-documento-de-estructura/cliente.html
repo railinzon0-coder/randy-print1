@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cliente | Randy Print</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="cliente">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">RP</span><span>Randy Print</span></a>
+      <nav class="nav" aria-label="Navegacion principal">
+        <a href="bienvenida.html">Inicio</a>
+        <a href="catalogo.html">Catalogo</a>
+        <a href="pedido.html">Pedido</a>
+        <a href="cliente.html">Cliente</a>
+        <a href="contacto.html">Sucursales</a>
+      </nav>
+      <button class="nav-cta logout-button" type="button" data-logout>Salir</button>
+    </header>
+
+    <main>
+      <section class="page-hero compact">
+        <p class="eyebrow">Panel de cliente</p>
+        <h1>Historial, archivos y estados</h1>
+        <p>El cliente puede repetir pedidos, descargar artes anteriores y ver el avance del trabajo.</p>
+      </section>
+
+      <section class="section dashboard-grid">
+        <article class="job-card">
+          <span class="job-status press">En produccion</span>
+          <h3>100 stickers troquelados</h3>
+          <p>Pedido #RP-1048 - Area: Terminacion - Sucursal 2</p>
+          <button class="small-button" type="button">Reordenar</button>
+        </article>
+        <article class="job-card">
+          <span class="job-status ready">Listo</span>
+          <h3>Banner 2x1 m</h3>
+          <p>Pedido #RP-1032 - Area: Plotter - Principal</p>
+          <button class="small-button" type="button">Descargar arte</button>
+        </article>
+        <article class="job-card">
+          <span class="job-status pending">Pendiente</span>
+          <h3>Tarjetas en opalina</h3>
+          <p>Pedido #RP-1051 - Area: Digital - Principal</p>
+          <button class="small-button" type="button">Ver detalle</button>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Randy Print - Cliente</span>
+      <span>Repositorio de artes y trabajos.</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

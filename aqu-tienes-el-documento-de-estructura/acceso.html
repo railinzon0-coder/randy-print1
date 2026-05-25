@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acceso | Randy Print</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="acceso">
+    <main class="access-page">
+      <section class="access-brand">
+        <a class="brand" href="index.html"><span class="brand-mark">RP</span><span>Randy Print</span></a>
+        <p class="eyebrow">Mas que impresiones</p>
+        <h1>Entra o crea tu cuenta</h1>
+        <p>Para cotizar, subir archivos y ver tus pedidos, primero inicia sesion o crea tu cuenta.</p>
+      </section>
+
+      <section class="access-card">
+        <div class="internal-access" id="internalAccess" hidden>
+          <strong>Acceso interno de empleados</strong>
+          <span>Solo para empleados: usa la clave interna para entrar a su sistema.</span>
+        </div>
+
+        <label>
+          <span id="nameLabel">Nombre del cliente</span>
+          <input id="loginName" type="text" placeholder="Nombre y apellido o empresa" autocomplete="name" />
+        </label>
+        <label>
+          Correo
+          <input id="loginEmail" type="email" placeholder="nombre@correo.com" autocomplete="email" />
+        </label>
+        <label>
+          Contraseña
+          <input id="loginPassword" type="password" placeholder="********" />
+        </label>
+        <label id="employeeCodeWrap" hidden>
+          Codigo de empleado
+          <input id="employeeCode" type="password" placeholder="Codigo asignado por el administrador" />
+        </label>
+        <div class="employee-area-access" id="employeeAreaAccess" hidden>
+          <strong>Selecciona tu area</strong>
+          <div class="employee-area-grid" id="employeeAreaGrid">
+            <button type="button" class="employee-area-card active" data-area="Digital">Digital</button>
+            <button type="button" class="employee-area-card" data-area="Plotter">Plotter</button>
+            <button type="button" class="employee-area-card" data-area="Terminacion">Terminacion</button>
+            <button type="button" class="employee-area-card" data-area="Diseno">Diseno</button>
+            <button type="button" class="employee-area-card" data-area="Caja">Caja</button>
+          </div>
+          <label>
+            Codigo del area
+            <input id="employeeAreaCode" type="password" placeholder="Codigo del area seleccionada" />
+          </label>
+        </div>
+
+        <button class="button primary full" type="button" id="loginButton" onclick="window.RandyAccessEnter ? window.RandyAccessEnter('login') : window.RandyAccessFallback('login')">Iniciar sesion</button>
+        <button class="button ghost full" type="button" id="createAccountButton" onclick="window.RandyAccessEnter ? window.RandyAccessEnter('register') : window.RandyAccessFallback('register')">Crear cuenta</button>
+        <p class="microcopy" id="accessMessage">Ingresa tus datos para continuar.</p>
+        <div class="verification-panel" id="verificationPanel" hidden>
+          <strong>Verifica tu correo</strong>
+          <span>Enviaremos un codigo al correo registrado. Escribelo para activar tu cuenta.</span>
+          <input id="verificationCode" type="text" inputmode="numeric" placeholder="Codigo de verificacion" />
+          <button class="button primary full" type="button" id="verifyButton">Verificar cuenta</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      window.RandyAccessFallback = function (action) {
+        var params = new URLSearchParams(window.location.search);
+        var staffMode = params.get("staff") === "1";
+        var code = document.querySelector("#employeeCode");
+        var areaCode = document.querySelector("#employeeAreaCode");
+        var selectedArea = document.querySelector(".employee-area-card.active");
+        var message = document.querySelector("#accessMessage");
+        var email = document.querySelector("#loginEmail");
+        var name = document.querySelector("#loginName");
+        var password = document.querySelector("#loginPassword");
+        var rawName = ((name && name.value) || "").trim();
+        var rawEmail = ((email && email.value) || "").trim().toLowerCase();
+        var fakeWords = ["test", "prueba", "demo", "asdf", "qwerty", "fake", "falso"];
+        var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawEmail) && !rawEmail.endsWith("@example.com") && !rawEmail.endsWith("@test.com") && !rawEmail.endsWith("@demo.com");
+        var nameOk = rawName.length >= 5 && (rawName.split(/\s+/).length >= 2 || rawName.length >= 8) && !fakeWords.some(function (word) {
+          return rawName.toLowerCase().includes(word);
+        });
+        if (!nameOk) {
+          message.textContent = "Escribe un nombre real: nombre y apellido o nombre de empresa.";
+          return;
+        }
+        if (!emailOk) {
+          message.textContent = "Escribe un correo real y valido para recibir notificaciones.";
+          return;
+        }
+        if (!password || password.value.length < 8) {
+          message.textContent = "La contraseña es obligatoria y debe tener al menos 8 caracteres.";
+          return;
+        }
+        if (staffMode && (!code || code.value.length < 4)) {
+          message.textContent = "Escribe el codigo de empleado asignado por el administrador.";
+          return;
+        }
+        if (staffMode && (!areaCode || areaCode.value.length < 4)) {
+          message.textContent = "Escribe el codigo del area seleccionada.";
+          return;
+        }
+        var payload = JSON.stringify({
+          name: rawName,
+          email: rawEmail,
+          role: staffMode ? "Empleado" : "Cliente",
+          area: staffMode && selectedArea ? selectedArea.dataset.area : null,
+          action: action,
+          startedAt: new Date().toISOString()
+        });
+        try {
+          localStorage.setItem("randyPrintSession", payload);
+        } catch (error) {
+          sessionStorage.setItem("randyPrintSession", payload);
+        }
+        window.location.href = params.get("next") || (staffMode ? "empleados.html" : "bienvenida.html");
+      };
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

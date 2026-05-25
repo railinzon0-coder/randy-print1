@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Empleados | Randy Print</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="empleados">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">RP</span><span>Randy Print</span></a>
+      <nav class="nav" aria-label="Navegacion de empleados">
+        <a href="empleados.html">Empleados</a>
+        <a href="contacto.html">Sucursales</a>
+      </nav>
+      <button class="nav-cta logout-button" type="button" data-logout>Salir</button>
+    </header>
+
+    <main>
+      <section class="page-hero compact dark">
+        <p class="eyebrow">Panel de empleados</p>
+        <h1>Colas separadas por area</h1>
+        <p>Caja no ve plotter. Digital no ve cobros. Cada rol recibe solo los trabajos que le corresponden.</p>
+      </section>
+
+      <section class="section employee-section">
+        <div class="role-switcher">
+          <button class="role-chip active" type="button" data-role="Digital">Digital</button>
+          <button class="role-chip" type="button" data-role="Plotter">Plotter</button>
+          <button class="role-chip" type="button" data-role="Terminacion">Terminacion</button>
+          <button class="role-chip" type="button" data-role="Diseno">Diseno</button>
+          <button class="role-chip" type="button" data-role="Caja">Caja</button>
+        </div>
+        <div class="notification-strip" id="employeeNotice">Mostrando cola de Digital.</div>
+        <div class="queue" id="employeeQueue"></div>
+        <div class="mail-log" id="mailLog">
+          <strong>Notificaciones por correo</strong>
+          <span>Cuando cambies un estado, aqui aparecera el correo que recibira el cliente.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Randy Print - Empleados</span>
+      <span>Alertas visuales por departamento.</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

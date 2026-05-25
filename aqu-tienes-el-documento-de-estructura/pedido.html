@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pedido | Randy Print</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="pedido">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark">RP</span><span>Randy Print</span></a>
+      <nav class="nav" aria-label="Navegacion principal">
+        <a href="bienvenida.html">Inicio</a>
+        <a href="catalogo.html">Catalogo</a>
+        <a href="pedido.html">Pedido</a>
+        <a href="cliente.html">Cliente</a>
+        <a href="contacto.html">Sucursales</a>
+      </nav>
+      <button class="nav-cta logout-button" type="button" data-logout>Salir</button>
+    </header>
+
+    <main>
+      <section class="page-hero compact">
+        <p class="eyebrow">Pedido inteligente</p>
+        <h1>Configura tu trabajo</h1>
+        <p>Selecciona el servicio, adjunta tu archivo o solicita diseno profesional. Los precios estan sujetos a cambios segun revision final del trabajo.</p>
+      </section>
+
+      <section class="section order-section">
+        <div class="order-grid">
+          <form class="configurator" id="orderForm">
+            <div class="two-cols">
+              <label>
+                Nombre del cliente
+                <input id="customerName" type="text" placeholder="Nombre o empresa" />
+              </label>
+              <label>
+                Correo para notificaciones
+                <input id="customerEmail" type="email" placeholder="cliente@correo.com" />
+              </label>
+            </div>
+            <label>
+              Producto o servicio
+              <select id="material"></select>
+            </label>
+            <div class="product-note" id="productNote" hidden></div>
+            <div class="duplex-preview" id="duplexPreview" hidden aria-label="Vista de tiro y retiro">
+              <div class="duplex-card">
+                <span class="front-side">Tiro</span>
+                <span class="back-side">Retiro</span>
+              </div>
+              <p>Vista referencial para trabajos impresos por ambos lados.</p>
+            </div>
+            <div class="two-cols">
+              <label>
+                Tamano
+                <select id="size">
+                  <option value="carta">Carta</option>
+                  <option value="oficio">Oficio</option>
+                  <option value="a4">A4</option>
+                  <option value="11x17">11x17</option>
+                  <option value="12x18">12x18</option>
+                  <option value="personalizado">Personalizado</option>
+                </select>
+              </label>
+              <label>
+                Cantidad
+                <input id="quantity" type="number" min="1" value="1" />
+              </label>
+            </div>
+            <div class="two-cols">
+              <label>
+                Acabado
+                <select id="finish">
+                  <option value="ninguno">Sin acabado</option>
+                  <option value="laminado">Laminado</option>
+                  <option value="troquelado">Troquelado</option>
+                  <option value="corte">Corte</option>
+                  <option value="doblez">Doblez</option>
+                  <option value="instalacion">Instalacion</option>
+                </select>
+              </label>
+              <label>
+                Donde va a retirar
+                <select id="branch">
+                  <option value="principal">Principal 5to Centenario</option>
+                  <option value="romulo">Romulo Betancourt</option>
+                </select>
+              </label>
+            </div>
+            <div class="two-cols" id="plotterSizeFields" hidden>
+              <label>
+                Ancho en pulgadas
+                <input id="plotterWidth" type="number" min="1" step="0.01" placeholder="Ej. 54" />
+              </label>
+              <label>
+                Alto en pulgadas
+                <input id="plotterHeight" type="number" min="1" step="0.01" placeholder="Ej. 49" />
+              </label>
+            </div>
+            <div class="priority-panel">
+              <label>
+                Prioridad del pedido
+                <select id="priority">
+                  <option value="Normal">Normal</option>
+                  <option value="Urgente">Urgente - lo necesito cuanto antes</option>
+                  <option value="Express">Express - maxima prioridad</option>
+                </select>
+              </label>
+              <span class="priority-badge" id="priorityBadge">Prioridad normal</span>
+            </div>
+            <div class="option-group">
+              <label class="checkbox"><input id="designService" type="checkbox" /> Solicitar diseno profesional</label>
+            </div>
+            <div class="design-panel" id="designPanel" hidden>
+              <label>
+                Como quieres el diseno
+                <textarea id="designBrief" placeholder="Describe colores, texto, estilo, medidas, referencias y cualquier idea importante."></textarea>
+              </label>
+              <div class="dropzone small-dropzone" id="ideasDropzone">
+                <strong>Sube ideas o referencias</strong>
+                <span>Imagenes, bocetos, logos o ejemplos</span>
+                <input id="ideasInput" type="file" multiple hidden />
+              </div>
+            </div>
+            <div class="dropzone" id="dropzone">
+              <strong>Sube tu arte</strong>
+              <span>Si ya tienes diseno, subelo aqui</span>
+              <input id="fileInput" type="file" hidden />
+            </div>
+            <div class="payment-options">
+              <label class="radio-card"><input type="radio" name="payment" value="Efectivo al retirar" checked /> Efectivo al retirar</label>
+              <label class="radio-card"><input type="radio" name="payment" value="Transferencia" /> Transferencia</label>
+              <label class="radio-card"><input type="radio" name="payment" value="Pago en tienda" /> Pago en tienda</label>
+              <label class="radio-card"><input type="radio" name="payment" value="Pago web" /> Tarjeta / Apple Pay</label>
+            </div>
+            <label>
+              Tipo de comprobante
+              <select id="receiptType">
+                <option value="Sin comprobante">Sin comprobante</option>
+                <option value="Comprobante normal">Comprobante normal</option>
+                <option value="Comprobante gubernamental">Comprobante gubernamental</option>
+              </select>
+            </label>
+          </form>
+
+          <aside class="quote-panel">
+            <p class="eyebrow">Resumen</p>
+            <h2 id="quoteTotal">RD$ 0</h2>
+            <p id="quoteSummary"></p>
+            <div class="price-lines">
+              <span id="quoteSubtotal">Subtotal: RD$ 0</span>
+              <span id="quoteTax">Impuesto: RD$ 0</span>
+            </div>
+            <div class="routing-card">
+              <span>Se notificara a</span>
+              <strong id="assignedArea">Digital</strong>
+              <small id="routingNote">Solo esta area vera el pedido.</small>
+            </div>
+            <ol class="steps">
+              <li class="done">Pedido recibido</li>
+              <li>Asignado al area</li>
+              <li>Produccion</li>
+              <li>Listo y notificado</li>
+            </ol>
+            <button class="button primary full" type="button" id="submitOrder">Enviar pedido y notificar</button>
+            <button class="button secondary full" type="button" id="payOnlineButton" hidden>Pagar en linea con pasarela segura</button>
+            <p class="microcopy" id="notificationPreview">Vista previa de alerta interna.</p>
+            <div class="email-preview" id="emailPreview">
+              <strong>Correo automatico</strong>
+              <span>Cuando el empleado cambie el estado, el cliente recibira un email.</span>
+            </div>
+            <p class="price-disclaimer">Precios sujetos a cambios luego de revisar archivos, materiales y terminaciones.</p>
+          </aside>
+        </div>
+      </section>
+      <section class="section special-order">
+        <div>
+          <p class="eyebrow">Pedido especial</p>
+          <h2>No encuentras el trabajo que necesitas?</h2>
+          <p>Si tu solicitud no aparece en la pagina, escribe directamente por WhatsApp para recibir asistencia.</p>
+        </div>
+        <a class="button primary" href="https://wa.me/18092450015?text=Hola%20Randy%20Print%2C%20necesito%20cotizar%20un%20trabajo%20especial." target="_blank" rel="noreferrer">Cotizar por WhatsApp</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Randy Print - Pedido</span>
+      <span>La orden se enruta por departamento.</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
